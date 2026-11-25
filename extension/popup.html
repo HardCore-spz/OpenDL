@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>OpenDL</title>
+    <style>
+      :root { color-scheme: light; }
+      body {
+        width: 320px;
+        margin: 0;
+        font: 12px/1.45 'Segoe UI', system-ui, sans-serif;
+        color: #16202b;
+        background: #f7fafc;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        background: #fff;
+        border-bottom: 1px solid #dbe3ea;
+        font-weight: 700;
+      }
+      header img { width: 20px; height: 20px; }
+      .status { margin-left: auto; font-size: 10.5px; font-weight: 500; color: #64748b; }
+      .status.ok { color: #0a6f4e; }
+      .status.err { color: #c33a2f; }
+      ul { list-style: none; margin: 0; padding: 6px; }
+      li {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 7px 8px;
+        background: #fff;
+        border: 1px solid #e2e9ef;
+        border-radius: 8px;
+        margin-bottom: 6px;
+      }
+      .meta { min-width: 0; flex: 1; }
+      .name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; }
+      .sub { color: #7b8a99; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      button {
+        border: 1px solid #0f8f65;
+        background: #0f8f65;
+        color: #fff;
+        border-radius: 6px;
+        padding: 5px 9px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      button:hover { background: #0a6f4e; }
+      .empty { padding: 16px 12px; color: #64748b; text-align: center; }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: #edf7f2;
+        border-bottom: 1px solid #d5e8df;
+        font-size: 11.5px;
+        color: #163a2d;
+        cursor: pointer;
+      }
+      .toggle-row input { accent-color: #0f8f65; margin: 0; }
+      .action-bar {
+        display: flex;
+        gap: 6px;
+        padding: 8px 10px 4px;
+      }
+      .btn-rec {
+        flex: 1;
+        border: 1px solid #c9332b;
+        background: #c9332b;
+        color: #fff;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-rec:hover { background: #a8251e; }
+      .btn-alt {
+        border: 1px solid #2266a8;
+        background: #2266a8;
+        color: #fff;
+        border-radius: 6px;
+        padding: 5px 7px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-alt:hover { background: #194f85; }
+      footer { padding: 8px 12px; color: #7b8a99; font-size: 10.5px; border-top: 1px solid #e2e9ef; }
+      code { background: #eef2f7; border-radius: 4px; padding: 0 4px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" />
+      <span>OpenDL</span>
+      <span class="status" id="status">đang kiểm tra...</span>
+    </header>
+    <label class="toggle-row" title="Tự động chuyển mọi lượt tải file (.exe, .zip, .pdf, .mp4...) của trình duyệt sang OpenDL">
+      <input type="checkbox" id="intercept" checked />
+      <span>Tự bắt mọi lượt tải file (kiểu IDM)</span>
+    </label>
+    <div class="action-bar">
+      <button class="btn-rec" id="btnRecord" title="Ghi lại video đang phát trên tab hiện tại (kể cả khi web ẩn link video) và lưu thẳng sang OpenDL">
+        ● Ghi hình tab đang phát
+      </button>
+    </div>
+    <ul id="list"></ul>
+    <div class="empty" id="empty" hidden>Chưa thấy video/file trực tiếp trên tab này.<br />Mọi file tải xuống (.exe, .zip, .pdf…) vẫn sẽ tự chuyển sang OpenDL.</div>
+    <footer>Gửi link tới OpenDL qua <code>127.0.0.1:47823</code></footer>
+    <script src="popup.js"></script>
+  </body>
+</html>
