@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+OpenDL-data/
+*.part
+*.log
+.tmp/
+.freebuff/
+.cloud-attachments/

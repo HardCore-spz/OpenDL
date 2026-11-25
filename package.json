@@ -1,0 +1,73 @@
+{
+  "name": "opendl",
+  "productName": "OpenDL",
+  "version": "1.0.1",
+  "description": "OpenDL - trinh quan ly tai xuong kieu IDM cho Windows",
+  "author": "OpenDL",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main/electron/main.js",
+  "scripts": {
+    "icon": "node scripts/gen-icon.mjs",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "test": "npm run build:main && node --test tests/*.test.cjs",
+    "package": "npm run build && electron-builder --win nsis portable"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.3.4",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "build": {
+    "appId": "com.opendl.app",
+    "productName": "OpenDL",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "extension",
+        "to": "extension"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "OpenDL",
+      "artifactName": "OpenDL-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "OpenDL-Portable-${version}.exe"
+    }
+  }
+}
